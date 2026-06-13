@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hamars Ride — Fast, Reliable Delivery</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --orange:#F5740B;
+  --orange-light:#FF9233;
+  --maroon:#7A1F1F;
+  --maroon-dark:#5A1515;
+  --cream:#FFF7EE;
+  --dark:#1A1410;
+  --muted:#8A7E73;
+  --border:rgba(245,116,11,0.18);
+  --green:#1D9E75;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--cream);color:var(--dark);overflow-x:hidden}
+
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1rem 3rem;
+  background:rgba(255,247,238,0.95);
+  backdrop-filter:blur(10px);
+  border-bottom:0.5px solid var(--border);
+}
+.logo{display:flex;align-items:center;gap:0.6rem}
+.logo-icon{width:38px;height:38px;flex-shrink:0}
+.logo-text{font-family:'Poppins',sans-serif;font-weight:900;font-size:1.05rem;line-height:1.1;color:var(--maroon)}
+.logo-text span{display:block;color:var(--orange);font-size:1.15rem;letter-spacing:0.04em}
+nav ul{list-style:none;display:flex;gap:2rem}
+nav ul li a{text-decoration:none;color:var(--dark);font-size:0.85rem;font-weight:500;transition:color 0.2s}
+nav ul li a:hover{color:var(--orange)}
+.nav-cta{background:var(--maroon);color:#fff !important;padding:0.55rem 1.3rem;border-radius:100px;font-weight:600;transition:background 0.2s !important}
+.nav-cta:hover{background:var(--maroon-dark) !important}
+
+#hero{
+  min-height:92vh;
+  display:flex;flex-direction:column;justify-content:center;
+  padding:8rem 3rem 4rem;
+  background:linear-gradient(135deg,var(--orange) 0%,var(--orange-light) 55%,#FFB066 100%);
+  position:relative;overflow:hidden;
+}
+.hero-shape{
+  position:absolute;border-radius:50%;
+  background:rgba(255,255,255,0.08);
+}
+.shape1{width:400px;height:400px;top:-150px;right:-100px}
+.shape2{width:250px;height:250px;bottom:-80px;right:200px}
+.hero-content{position:relative;z-index:2;max-width:680px}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  background:rgba(255,255,255,0.2);
+  border:0.5px solid rgba(255,255,255,0.4);
+  color:#fff;font-size:0.75rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;
+  padding:0.4rem 1rem;border-radius:100px;margin-bottom:1.5rem;
+}
+h1{
+  font-family:'Poppins',sans-serif;font-weight:900;
+  font-size:clamp(2.6rem,6.5vw,4.6rem);
+  line-height:1.05;color:#fff;margin-bottom:1.2rem;
+  text-shadow:0 2px 20px rgba(122,31,31,0.15);
+}
+h1 em{font-style:italic;color:var(--maroon-dark)}
+.hero-sub{font-size:1.05rem;color:rgba(255,255,255,0.92);max-width:480px;line-height:1.7;margin-bottom:2.5rem;font-weight:400}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-primary{
+  background:var(--maroon);color:#fff;
+  padding:1rem 2.2rem;border:none;cursor:pointer;
+  font-family:'Inter',sans-serif;font-size:0.92rem;font-weight:600;
+  border-radius:100px;text-decoration:none;display:inline-block;
+  transition:background 0.2s,transform 0.2s;
+}
+.btn-primary:hover{background:var(--maroon-dark);transform:translateY(-2px)}
+.btn-ghost{
+  background:#fff;color:var(--maroon);
+  padding:1rem 2.2rem;border:none;
+  cursor:pointer;font-family:'Inter',sans-serif;
+  font-size:0.92rem;font-weight:600;
+  border-radius:100px;text-decoration:none;display:inline-block;
+  transition:transform 0.2s;
+}
+.btn-ghost:hover{transform:translateY(-2px)}
+.hero-cities{
+  display:flex;gap:0.6rem;flex-wrap:wrap;margin-top:3rem;
+}
+.city-pill{
+  background:rgba(255,255,255,0.18);
+  border:0.5px solid rgba(255,255,255,0.35);
+  color:#fff;font-size:0.8rem;font-weight:600;
+  padding:0.4rem 1rem;border-radius:100px;
+}
+
+section{padding:5rem 3rem}
+.section-eyebrow{font-size:0.72rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--orange);font-weight:700;display:block;margin-bottom:0.75rem}
+h2{font-family:'Poppins',sans-serif;font-size:clamp(1.8rem,4vw,2.6rem);font-weight:800;color:var(--dark);line-height:1.15;margin-bottom:1rem}
+h2 em{font-style:italic;color:var(--orange)}
+
+#services{background:var(--cream)}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;margin-top:3rem}
+.service-card{
+  background:#fff;border:0.5px solid var(--border);
+  border-radius:18px;padding:2.25rem;
+  transition:transform 0.2s,box-shadow 0.2s;
+}
+.service-card:hover{transform:translateY(-4px)}
+.service-icon{
+  width:56px;height:56px;border-radius:14px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.6rem;margin-bottom:1.25rem;
+}
+.service-title{font-family:'Poppins',sans-serif;font-size:1.2rem;font-weight:700;margin-bottom:0.6rem}
+.service-desc{font-size:0.9rem;color:var(--muted);line-height:1.7}
+
+#areas{background:#fff;border-top:0.5px solid var(--border);border-bottom:0.5px solid var(--border)}
+.areas-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin-top:3rem}
+.area-card{
+  background:var(--cream);border-radius:14px;padding:1.75rem;text-align:center;
+  border:0.5px solid var(--border);transition:border-color 0.2s;
+}
+.area-card:hover{border-color:var(--orange)}
+.area-icon{font-size:1.8rem;margin-bottom:0.75rem}
+.area-name{font-family:'Poppins',sans-serif;font-weight:700;font-size:1.05rem;margin-bottom:0.25rem}
+.area-tag{font-size:0.75rem;color:var(--muted)}
+
+#why{background:var(--cream)}
+.why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.25rem;margin-top:3rem}
+.why-item{
+  display:flex;flex-direction:column;gap:0.75rem;
+  background:#fff;border:0.5px solid var(--border);
+  border-radius:14px;padding:1.5rem;
+}
+.why-icon{font-size:1.6rem}
+.why-title{font-family:'Poppins',sans-serif;font-weight:700;font-size:1rem}
+.why-desc{font-size:0.84rem;color:var(--muted);line-height:1.6}
+
+#booking{background:var(--maroon);position:relative;overflow:hidden}
+#booking::before{
+  content:'';position:absolute;top:-100px;right:-100px;
+  width:300px;height:300px;border-radius:50%;
+  background:rgba(255,255,255,0.04);
+}
+#booking .section-eyebrow{color:var(--orange-light)}
+#booking h2{color:#fff}
+#booking .form-intro{color:rgba(255,255,255,0.75);font-size:0.92rem;max-width:520px;line-height:1.7;margin-bottom:2.5rem}
+.booking-form{position:relative;z-index:1;background:#fff;border-radius:20px;padding:2.5rem;max-width:680px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+.form-group{display:flex;flex-direction:column;gap:0.4rem}
+.form-group label{font-size:0.75rem;font-weight:600;color:var(--dark);text-transform:uppercase;letter-spacing:0.06em}
+.form-group input,.form-group select,.form-group textarea{
+  border:1.5px solid #EEE3D8;background:var(--cream);
+  color:var(--dark);padding:0.75rem 1rem;
+  font-family:'Inter',sans-serif;font-size:0.9rem;
+  border-radius:10px;outline:none;transition:border-color 0.2s;width:100%;
+}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--orange)}
+.form-group textarea{resize:vertical;min-height:90px}
+.form-submit{
+  width:100%;background:var(--orange);color:#fff;border:none;
+  padding:1rem;border-radius:10px;font-family:'Inter',sans-serif;
+  font-size:0.95rem;font-weight:700;cursor:pointer;margin-top:0.5rem;
+  transition:background 0.2s;
+}
+.form-submit:hover{background:#E0660A}
+.form-status{font-size:0.85rem;color:var(--green);margin-top:0.75rem;display:none;font-weight:600}
+
+#testimonials{background:#fff;border-top:0.5px solid var(--border)}
+.testimonials-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;margin-top:3rem}
+.testimonial-card{
+  background:var(--cream);border-radius:16px;padding:1.75rem;
+  border:0.5px solid var(--border);
+}
+.t-stars{color:var(--orange);font-size:0.95rem;margin-bottom:0.85rem}
+.t-text{font-size:0.92rem;color:var(--dark);line-height:1.7;margin-bottom:1.2rem;font-style:italic}
+.t-author{display:flex;align-items:center;gap:0.75rem}
+.t-avatar{
+  width:38px;height:38px;border-radius:50%;
+  background:var(--orange);display:flex;align-items:center;justify-content:center;
+  font-family:'Poppins',sans-serif;font-weight:700;font-size:0.8rem;color:#fff;flex-shrink:0;
+}
+.t-name{font-weight:700;font-size:0.88rem}
+.t-loc{font-size:0.75rem;color:var(--muted)}
+
+.review-form-wrap{
+  margin-top:3rem;background:var(--cream);border-radius:18px;padding:2.25rem;
+  border:0.5px solid var(--border);
+}
+.review-form-wrap h3{font-family:'Poppins',sans-serif;font-weight:700;font-size:1.15rem;margin-bottom:0.4rem}
+.review-form-wrap p{font-size:0.85rem;color:var(--muted);margin-bottom:1.5rem}
+.star-rating{display:flex;gap:0.4rem;margin-bottom:1rem}
+.star-rating span{font-size:1.6rem;cursor:pointer;color:#DDD;transition:color 0.15s}
+.star-rating span.active{color:var(--orange)}
+
+#contact{background:var(--dark);color:#fff}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;margin-top:3rem}
+.contact-info h3{font-family:'Poppins',sans-serif;font-size:1.2rem;font-weight:700;margin-bottom:1.5rem}
+.contact-line{
+  display:flex;align-items:center;gap:1rem;
+  padding:0.9rem 0;border-bottom:0.5px solid rgba(255,255,255,0.1);
+  font-size:0.92rem;
+}
+.contact-line a{color:#fff;text-decoration:none;transition:color 0.2s}
+.contact-line a:hover{color:var(--orange-light)}
+.contact-label{font-size:0.7rem;text-transform:uppercase;letter-spacing:0.12em;color:var(--orange-light);min-width:90px}
+.social-row{display:flex;gap:0.75rem;margin-top:1.5rem}
+.social-pill{
+  width:42px;height:42px;border-radius:50%;
+  background:rgba(255,255,255,0.08);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.1rem;text-decoration:none;color:#fff;
+  border:0.5px solid rgba(255,255,255,0.15);
+  transition:background 0.2s;
+}
+.social-pill:hover{background:var(--orange)}
+.contact-cta{
+  background:rgba(255,255,255,0.04);border:0.5px solid rgba(255,255,255,0.12);
+  border-radius:18px;padding:2.25rem;display:flex;flex-direction:column;justify-content:center;
+}
+.contact-cta h3{font-family:'Poppins',sans-serif;font-size:1.3rem;font-weight:800;margin-bottom:0.75rem}
+.contact-cta p{font-size:0.9rem;color:rgba(255,255,255,0.65);line-height:1.7;margin-bottom:1.5rem}
+
+footer{
+  background:var(--dark);padding:2rem 3rem;
+  border-top:0.5px solid rgba(255,255,255,0.08);
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;
+}
+.footer-logo{font-family:'Poppins',sans-serif;font-weight:900;color:#fff;font-size:1rem}
+.footer-logo span{color:var(--orange)}
+.footer-copy{font-size:0.78rem;color:rgba(255,255,255,0.4)}
+
+@media(max-width:768px){
+  nav{padding:1rem 1.5rem}
+  nav ul{display:none}
+  #hero{padding:7rem 1.5rem 3rem}
+  section{padding:3.5rem 1.5rem}
+  .contact-grid{grid-template-columns:1fr;gap:2rem}
+  .form-row{grid-template-columns:1fr}
+  .booking-form{padding:1.5rem}
+  footer{flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">
+    <svg class="logo-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="24" cy="24" r="23" fill="#F5740B"/>
+      <circle cx="14" cy="32" r="5" fill="none" stroke="#fff" stroke-width="2.2"/>
+      <circle cx="34" cy="32" r="5" fill="none" stroke="#fff" stroke-width="2.2"/>
+      <path d="M14 32 L20 18 H28 L34 32" stroke="#fff" stroke-width="2.2" fill="none" stroke-linejoin="round"/>
+      <rect x="26" y="14" width="9" height="7" rx="1.5" fill="#fff"/>
+      <path d="M20 18 H26" stroke="#fff" stroke-width="2.2"/>
+      <path d="M30 21 L34 26" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+    </svg>
+    <div class="logo-text">HAMARS<span>RIDE</span></div>
+  </div>
+  <ul>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#areas">Coverage</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#booking" class="nav-cta">Book a Delivery</a></li>
+  </ul>
+</nav>
+
+<section id="hero">
+  <div class="hero-shape shape1"></div>
+  <div class="hero-shape shape2"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Now serving 4 cities</div>
+    <h1>Your stuff, <em>moving</em> at the speed you need</h1>
+    <p class="hero-sub">Hamars Ride gets your packages and food where they need to go — fast, tracked, and handled by riders who actually care about your delivery.</p>
+    <div class="hero-btns">
+      <a href="#booking" class="btn-primary">Book a Delivery</a>
+      <a href="https://wa.me/2347043640694" target="_blank" class="btn-ghost">Chat on WhatsApp</a>
+    </div>
+    <div class="hero-cities">
+      <span class="city-pill">📍 Offa</span>
+      <span class="city-pill">📍 Ilorin</span>
+      <span class="city-pill">📍 Lagos</span>
+      <span class="city-pill">📍 Abuja</span>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <span class="section-eyebrow">What We Do</span>
+  <h2>Two ways we <em>show up</em> for you</h2>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon" style="background:rgba(245,116,11,0.12)">📦</div>
+      <div class="service-title">Personal & Parcel Delivery</div>
+      <div class="service-desc">Documents, packages, gifts, or anything you need moved across town or across state — picked up and dropped off without you lifting a finger.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon" style="background:rgba(122,31,31,0.1)">🍔</div>
+      <div class="service-title">Food Delivery</div>
+      <div class="service-desc">Craving something from your favourite spot? Tell us where it's coming from and we'll have it at your door while it's still warm.</div>
+    </div>
+  </div>
+</section>
+
+<section id="areas">
+  <span class="section-eyebrow">Where We Ride</span>
+  <h2>Covering <em>4 major cities</em> and growing</h2>
+  <div class="areas-grid">
+    <div class="area-card">
+      <div class="area-icon">🏁</div>
+      <div class="area-name">Offa</div>
+      <div class="area-tag">Where it all started</div>
+    </div>
+    <div class="area-card">
+      <div class="area-icon">🏙️</div>
+      <div class="area-name">Ilorin</div>
+      <div class="area-tag">Kwara's finest</div>
+    </div>
+    <div class="area-card">
+      <div class="area-icon">🌆</div>
+      <div class="area-name">Lagos</div>
+      <div class="area-tag">The city that never sleeps</div>
+    </div>
+    <div class="area-card">
+      <div class="area-icon">🏛️</div>
+      <div class="area-name">Abuja</div>
+      <div class="area-tag">The nation's capital</div>
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <span class="section-eyebrow">Why Hamars Ride</span>
+  <h2>What makes us <em>different</em></h2>
+  <div class="why-grid">
+    <div class="why-item">
+      <div class="why-icon">⚡</div>
+      <div class="why-title">Fast & Reliable</div>
+      <div class="why-desc">We move quickly without cutting corners — your delivery gets there when it's supposed to.</div>
+    </div>
+    <div class="why-item">
+      <div class="why-icon">🪖</div>
+      <div class="why-title">Professional Riders</div>
+      <div class="why-desc">Every rider on our team is trained to handle your items with care and represent us well.</div>
+    </div>
+    <div class="why-item">
+      <div class="why-icon">💰</div>
+      <div class="why-title">Affordable Rates</div>
+      <div class="why-desc">Quality delivery shouldn't break the bank — our pricing stays fair across every city we serve.</div>
+    </div>
+    <div class="why-item">
+      <div class="why-icon">📍</div>
+      <div class="why-title">Real-Time Tracking</div>
+      <div class="why-desc">Know exactly where your package is at every step, from pickup to drop-off.</div>
+    </div>
+    <div class="why-item">
+      <div class="why-icon">🎧</div>
+      <div class="why-title">Excellent Support</div>
+      <div class="why-desc">Got a question or an issue? Our team is quick to respond and quick to fix it.</div>
+    </div>
+    <div class="why-item">
+      <div class="why-icon">🕗</div>
+      <div class="why-title">Daytime Availability</div>
+      <div class="why-desc">Operating 7:00am – 8:00pm daily, so you can plan your deliveries around your day.</div>
+    </div>
+  </div>
+</section>
+
+<section id="booking">
+  <span class="section-eyebrow">Request a Pickup</span>
+  <h2>Let's get it <em>moving</em></h2>
+  <p class="form-intro">Fill in the details below and our team will reach out to confirm your delivery. Prefer to talk it through? Message us directly on WhatsApp instead.</p>
+  <form class="booking-form" id="bookingForm" action="https://formspree.io/f/mbdejgne" method="POST">
+    <div class="form-row">
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" name="name" placeholder="Your name" required>
+      </div>
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="tel" name="phone" placeholder="080..." required>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Delivery Type</label>
+        <select name="delivery_type" required>
+          <option value="">Select one</option>
+          <option>Personal / Parcel Delivery</option>
+          <option>Food Delivery</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>City</label>
+        <select name="city" required>
+          <option value="">Select city</option>
+          <option>Offa</option>
+          <option>Ilorin</option>
+          <option>Lagos</option>
+          <option>Abuja</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Pickup Location</label>
+        <input type="text" name="pickup" placeholder="Where should we pick up from?" required>
+      </div>
+      <div class="form-group">
+        <label>Drop-off Location</label>
+        <input type="text" name="dropoff" placeholder="Where is it going?" required>
+      </div>
+    </div>
+    <div class="form-group" style="margin-bottom:1rem">
+      <label>What are we delivering?</label>
+      <textarea name="details" placeholder="Briefly describe the item(s) and any special instructions" required></textarea>
+    </div>
+    <button type="submit" class="form-submit" id="bookBtn">Send Delivery Request</button>
+    <div class="form-status" id="bookStatus">Got it! We'll reach out shortly to confirm your delivery.</div>
+  </form>
+</section>
+
+<section id="testimonials">
+  <span class="section-eyebrow">From Our Riders' Bags</span>
+  <h2>What people are <em>saying</em></h2>
+  <div class="testimonials-grid">
+    <div class="testimonial-card">
+      <div class="t-stars">★★★★★</div>
+      <div class="t-text">"I sent a package from Ilorin to my sister in Lagos and honestly didn't expect it to arrive the same day. Hamars Ride made it happen and kept me updated the whole time."</div>
+      <div class="t-author">
+        <div class="t-avatar">FO</div>
+        <div>
+          <div class="t-name">Funmilayo O.</div>
+          <div class="t-loc">Ilorin</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="t-stars">★★★★★</div>
+      <div class="t-text">"Ordered food from a spot way across town in Abuja and it still got to me hot. The rider was polite and even called to confirm the address before heading out. Solid service."</div>
+      <div class="t-author">
+        <div class="t-avatar">CE</div>
+        <div>
+          <div class="t-name">Chukwuemeka E.</div>
+          <div class="t-loc">Abuja</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="review-form-wrap">
+    <h3>Leave a Review</h3>
+    <p>Used Hamars Ride before? Tell others about your experience.</p>
+    <form id="reviewForm" action="https://formspree.io/f/mbdejgne" method="POST">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" name="reviewer_name" placeholder="Your name" required>
+        </div>
+        <div class="form-group">
+          <label>City</label>
+          <select name="reviewer_city" required>
+            <option value="">Select city</option>
+            <option>Offa</option>
+            <option>Ilorin</option>
+            <option>Lagos</option>
+            <option>Abuja</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group" style="margin-bottom:1rem">
+        <label>Your Rating</label>
+        <div class="star-rating" id="starRating">
+          <span data-val="1">★</span>
+          <span data-val="2">★</span>
+          <span data-val="3">★</span>
+          <span data-val="4">★</span>
+          <span data-val="5">★</span>
+        </div>
+        <input type="hidden" name="rating" id="ratingInput" value="0">
+      </div>
+      <div class="form-group" style="margin-bottom:1rem">
+        <label>Your Experience</label>
+        <textarea name="review_text" placeholder="Tell us how it went..." required></textarea>
+      </div>
+      <button type="submit" class="form-submit" id="reviewBtn">Submit Review</button>
+      <div class="form-status" id="reviewStatus">Thanks for the feedback — we appreciate it!</div>
+    </form>
+  </div>
+</section>
+
+<section id="contact">
+  <span class="section-eyebrow" style="color:#FF9233">Get In Touch</span>
+  <h2 style="color:#fff">Need a delivery? <em style="color:#FF9233">We're ready.</em></h2>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <h3>Reach Us</h3>
+      <div class="contact-line">
+        <span class="contact-label">Call / WhatsApp</span>
+        <a href="tel:07043640694">0704 364 0694</a>
+      </div>
+      <div class="contact-line">
+        <span class="contact-label">Alt. Number</span>
+        <a href="tel:09059704969">0905 970 4969</a>
+      </div>
+      <div class="contact-line">
+        <span class="contact-label">Hours</span>
+        <span>7:00am – 8:00pm, Daily</span>
+      </div>
+      <div class="contact-line">
+        <span class="contact-label">Coverage</span>
+        <span>Offa · Ilorin · Lagos · Abuja</span>
+      </div>
+      <div class="social-row">
+        <a href="https://www.instagram.com/hamarsdelivery_ng/" target="_blank" class="social-pill">📷</a>
+        <a href="https://wa.me/2347043640694" target="_blank" class="social-pill">💬</a>
+        <a href="tel:07043640694" class="social-pill">📞</a>
+      </div>
+    </div>
+    <div class="contact-cta">
+      <h3>Skip the form, just chat</h3>
+      <p>If you'd rather sort out your delivery details in real time, our WhatsApp line is open during business hours and usually replies fast.</p>
+      <a href="https://wa.me/2347043640694" target="_blank" class="btn-primary" style="text-align:center;background:var(--orange)">Message Us on WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">HAMARS<span>RIDE</span></div>
+  <div class="footer-copy">© 2026 Hamars Ride. Fast hands, faster wheels.</div>
+</footer>
+
+<script>
+const starRating = document.getElementById('starRating');
+const ratingInput = document.getElementById('ratingInput');
+starRating.querySelectorAll('span').forEach(star => {
+  star.addEventListener('click', function(){
+    const val = this.dataset.val;
+    ratingInput.value = val;
+    starRating.querySelectorAll('span').forEach(s => {
+      s.classList.toggle('active', s.dataset.val <= val);
+    });
+  });
+});
+
+function setupForm(formId, btnId, statusId){
+  const form = document.getElementById(formId);
+  const btn = document.getElementById(btnId);
+  const status = document.getElementById(statusId);
+  form.addEventListener('submit', async function(e){
+    e.preventDefault();
+    const originalText = btn.textContent;
+    btn.textContent = 'Sending...';
+    btn.disabled = true;
+    btn.style.opacity = '0.7';
+    const data = new FormData(form);
+    try {
+      const res = await fetch(form.action, {
+        method:'POST', body:data,
+        headers:{'Accept':'application/json'}
+      });
+      if(res.ok){
+        btn.textContent = 'Sent ✓';
+        btn.style.background = '#1D9E75';
+        status.style.display = 'block';
+        form.reset();
+        if(formId === 'reviewForm'){
+          starRating.querySelectorAll('span').forEach(s => s.classList.remove('active'));
+          ratingInput.value = 0;
+        }
+      } else {
+        btn.textContent = originalText;
+        btn.disabled = false;
+        btn.style.opacity = '1';
+        status.textContent = 'Something went wrong. Please try WhatsApp instead.';
+        status.style.color = '#E24B4A';
+        status.style.display = 'block';
+      }
+    } catch(err){
+      btn.textContent = originalText;
+      btn.disabled = false;
+      btn.style.opacity = '1';
+      status.textContent = 'Something went wrong. Please try WhatsApp instead.';
+      status.style.color = '#E24B4A';
+      status.style.display = 'block';
+    }
+  });
+}
+setupForm('bookingForm','bookBtn','bookStatus');
+setupForm('reviewForm','reviewBtn','reviewStatus');
+</script>
+</body>
+</html>
